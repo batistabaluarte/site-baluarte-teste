@@ -1022,6 +1022,10 @@ body.tema-lideranca footer.comum{background:#081631;color:#dbe4f2}
         <div class="erro" id="cesta-erro" role="alert"></div>
         <button class="btn" type="submit" id="cesta-botao">Receber minha senha</button>
       </form>
+      <div class="missoes-sucesso" id="cesta-encerrado">
+        <p><strong>Cadastros encerrados para esta entrega.</strong></p>
+        <p>As senhas para a retirada de hoje já foram todas distribuídas. Fale com a nossa liderança para saber das próximas entregas.</p>
+      </div>
       <div class="missoes-sucesso" id="cesta-sucesso">
         <p><strong>Cadastro recebido!</strong></p>
         <p id="cesta-sucesso-nome"></p>
@@ -1104,6 +1108,30 @@ window.addEventListener("hashchange", rota);
 rota();
 
 
+var CESTA_SUPABASE = "https://ytqyhltjguowhqthdhcf.supabase.co";
+var CESTA_CHAVE = "sb_publishable_aa75QdG1SfRsLDwmcd3tSw_HzoitAKa";
+function cestaRpc(funcao, corpo){
+  return fetch(CESTA_SUPABASE + "/rest/v1/rpc/" + funcao, {
+    method: "POST",
+    headers: {"apikey": CESTA_CHAVE, "Authorization": "Bearer " + CESTA_CHAVE, "Content-Type": "application/json"},
+    body: JSON.stringify(corpo || {})
+  }).then(function(r){
+    if (!r.ok) throw new Error("rpc " + r.status);
+    return r.json();
+  });
+}
+function cestaEncerrado(){
+  document.getElementById("form-cesta").style.display = "none";
+  var bloco = document.getElementById("cesta-encerrado");
+  bloco.style.display = "block";
+  bloco.scrollIntoView({behavior: "smooth"});
+}
+if (/missoes/.test(location.pathname + location.hash)) {
+  cestaRpc("cestas_disponivel").then(function(disponivel){
+    if (disponivel === false) cestaEncerrado();
+  }).catch(function(){});
+}
+
 function cadastrarCesta(evento){
   evento.preventDefault();
   var nome = document.getElementById("cesta-nome").value.trim();
@@ -1118,17 +1146,19 @@ function cadastrarCesta(evento){
   if (endereco.length < 8) return falhar("Informe seu endereço completo: rua, número, bairro e cidade.");
   if (telefone.replace(/\D/g, "").length < 10) return falhar("Informe seu telefone com DDD.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return falhar("Informe um e-mail válido.");
-  var senha = String(Math.floor(1000 + Math.random() * 9000));
   botao.disabled = true;
   botao.textContent = "Enviando seu cadastro...";
-  var dados = new URLSearchParams();
-  dados.append("entry.211118375", nome);
-  dados.append("entry.35918462", endereco);
-  dados.append("entry.1996575722", telefone);
-  dados.append("entry.1371456103", email);
-  dados.append("entry.440313009", senha);
-  fetch("https://docs.google.com/forms/d/e/1FAIpQLSd91lO-_CC2d-AYsDLy-4Sh0m-icQnHFRniQf4NaMtyddJnbw/formResponse", {method: "POST", mode: "no-cors", body: dados})
-    .then(function(){
+  cestaRpc("cadastrar_cesta", {p_nome: nome, p_endereco: endereco, p_telefone: telefone, p_email: email})
+    .then(function(senha){
+      if (senha === null || senha === undefined) { cestaEncerrado(); return; }
+      senha = String(senha);
+      var dados = new URLSearchParams();
+      dados.append("entry.211118375", nome);
+      dados.append("entry.35918462", endereco);
+      dados.append("entry.1996575722", telefone);
+      dados.append("entry.1371456103", email);
+      dados.append("entry.440313009", senha);
+      fetch("https://docs.google.com/forms/d/e/1FAIpQLSd91lO-_CC2d-AYsDLy-4Sh0m-icQnHFRniQf4NaMtyddJnbw/formResponse", {method: "POST", mode: "no-cors", body: dados}).catch(function(){});
       document.getElementById("form-cesta").style.display = "none";
       document.getElementById("cesta-sucesso-nome").textContent = nome + ", seu cadastro foi registrado.";
       document.getElementById("cesta-senha").textContent = senha;
@@ -1143,6 +1173,7 @@ function cadastrarCesta(evento){
     });
   return false;
 }
+
 
 function copiarPix(botao, chave){
   chave = chave || "48.100.905/0001-60";
