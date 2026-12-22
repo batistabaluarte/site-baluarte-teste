@@ -357,6 +357,42 @@ body.tema-lideranca footer.comum{background:#081631;color:#dbe4f2}
 .missoes-chamada p{max-width:620px;margin:0 auto 18px;line-height:1.7;font-size:1.08rem}
 .btn.contorno-dourado{background:transparent;color:var(--dourado2);border:2px solid var(--dourado)}
 .missoes-rodape{background:#04101f;color:#dbe4f2;text-align:center;padding:22px 16px;font-weight:600;letter-spacing:.03em}
+
+/* Menu QUEM SOMOS com subpáginas, pedido do dono em 22/12/2026 */
+.menu-grupo{position:relative;display:inline-flex}
+nav.principal .menu-botao{background:none;border:0;border-bottom:3px solid transparent;font:inherit;font-weight:600;font-size:.95rem;padding:6px 2px;color:#243447;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+nav.principal .menu-botao .seta{font-size:.72rem;line-height:1;transition:transform .18s ease}
+nav.principal .menu-botao.ativo{border-bottom-color:#b3542e;color:#8a3b1d}
+body.tema-marrom nav.principal .menu-botao{color:#f7ead2}
+body.tema-marrom nav.principal .menu-botao.ativo{color:var(--dourado2);border-bottom-color:var(--dourado2)}
+body.tema-verde-app nav.principal .menu-botao,body.tema-azul-confianca nav.principal .menu-botao{color:#fff}
+body.tema-verde-app nav.principal .menu-botao.ativo,body.tema-azul-confianca nav.principal .menu-botao.ativo{color:var(--dourado2);border-bottom-color:var(--dourado2)}
+body.tema-lideranca nav.principal .menu-botao{color:#243447}
+body.tema-lideranca nav.principal .menu-botao.ativo{color:#9c4520;border-bottom-color:#b3542e}
+nav.principal .submenu{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-4px);min-width:248px;max-width:86vw;background:#fdfbf5;border:1px solid var(--dourado);border-top:4px solid var(--dourado);border-radius:14px;box-shadow:0 18px 42px rgba(4,16,31,.32);padding:8px;z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+nav.principal .submenu::before{content:"";position:absolute;top:-13px;left:0;right:0;height:13px}
+nav.principal .menu-grupo .submenu a{display:block;text-align:left;padding:13px 16px;border-radius:9px;color:var(--marinho);font-size:.95rem;letter-spacing:.02em;white-space:nowrap}
+nav.principal .menu-grupo .submenu a:hover,nav.principal .menu-grupo .submenu a:focus-visible{background:var(--bege);color:#8a3b1d}
+nav.principal .menu-grupo .submenu a.ativo{border-bottom:0;background:var(--bege);color:#8a3b1d;box-shadow:inset 3px 0 0 var(--dourado)}
+.menu-grupo.aberto .submenu{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.menu-grupo.aberto .menu-botao .seta{transform:rotate(180deg)}
+@media(hover:hover) and (pointer:fine){
+  .menu-grupo:hover .submenu,.menu-grupo:focus-within .submenu{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+  .menu-grupo:hover .menu-botao .seta{transform:rotate(180deg)}
+}
+@media(max-width:640px){
+  nav.principal .submenu{min-width:min(260px,86vw)}
+  nav.principal .menu-grupo .submenu a{padding:15px 16px}
+}
+
+/* Página Missões com o menu principal, pedido do dono em 22/12/2026 */
+body.tema-missoes header.comum{background:linear-gradient(170deg,#04101f,#0a1a33);border-bottom:1px solid rgba(232,199,102,.45)}
+body.tema-missoes nav.principal a{color:#f2f5fa}
+body.tema-missoes nav.principal a.ativo{color:var(--dourado2);border-bottom-color:var(--dourado2)}
+body.tema-missoes nav.principal .menu-botao{color:#f2f5fa}
+body.tema-missoes nav.principal .menu-botao.ativo{color:var(--dourado2);border-bottom-color:var(--dourado2)}
+body.tema-missoes nav.principal .menu-grupo .submenu a{color:var(--marinho)}
+body.tema-missoes nav.principal .menu-grupo .submenu a:hover,body.tema-missoes nav.principal .menu-grupo .submenu a:focus-visible,body.tema-missoes nav.principal .menu-grupo .submenu a.ativo{color:#8a3b1d}
 </style>
 </head>
 <body class="tema-marrom">
@@ -364,11 +400,17 @@ body.tema-lideranca footer.comum{background:#081631;color:#dbe4f2}
 <header class="comum" id="cabecalho-comum">
   <nav class="principal" aria-label="Menu principal">
     <a href="#virada" data-pagina="virada">INÍCIO</a>
-    <a href="#inicio" data-pagina="inicio">NOSSA IGREJA</a>
+    <span class="menu-grupo" id="grupo-quem-somos">
+      <button type="button" class="menu-botao" id="botao-quem-somos" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-quem-somos">QUEM SOMOS <span class="seta" aria-hidden="true">▾</span></button>
+      <span class="submenu" id="submenu-quem-somos" role="menu" aria-label="Quem somos">
+        <a href="#inicio" data-pagina="inicio" role="menuitem">NOSSA IGREJA</a>
+        <a href="#pastores" data-pagina="pastores" role="menuitem">NOSSOS PASTORES</a>
+        <a href="#fundadores" data-pagina="fundadores" role="menuitem">NOSSOS FUNDADORES</a>
+      </span>
+    </span>
     <a href="#dizimo" data-pagina="dizimo">DÍZIMO E OFERTA</a>
-    <a href="#pastores" data-pagina="pastores">NOSSOS PASTORES</a>
-    <a href="#fundadores" data-pagina="fundadores">NOSSOS FUNDADORES</a>
     <a href="#eventos" data-pagina="eventos">EVENTOS</a>
+    <a href="#missoes" data-pagina="missoes">MISSÕES</a>
     <a href="#jogos" data-pagina="jogos">Jogos e Aplicativos</a>
   </nav>
 </header>
@@ -1074,17 +1116,21 @@ function mostrar(pagina, ancora){
     document.getElementById("pagina-" + p).classList.toggle("ativa", p === pagina);
   });
   var comum = COMUNS.indexOf(pagina) !== -1;
-  document.getElementById("cabecalho-comum").style.display = comum ? "" : "none";
+  document.getElementById("cabecalho-comum").style.display = (comum || pagina === "missoes") ? "" : "none";
   document.getElementById("rodape-comum").style.display = comum ? "" : "none";
   document.body.classList.toggle("tema-marrom", pagina === "virada");
   document.body.classList.toggle("tema-verde-app", pagina === "inicio");
   document.body.classList.toggle("tema-azul-confianca", pagina === "dizimo");
   document.body.classList.toggle("tema-lideranca", pagina === "pastores" || pagina === "fundadores");
+  document.body.classList.toggle("tema-missoes", pagina === "missoes");
   document.body.classList.toggle("tema-pastor", pagina === "juniosalatiel" || pagina === "loja-virtual" || pagina === "minhas-obras");
   document.title = pagina === "missoes" ? "Missões · Comunidade Batista Baluarte" : pagina === "parabensjunio" ? "30 anos do Pr. Junio Salatiel" : pagina === "juniosalatiel" ? "BIOGRAFIA" : pagina === "loja-virtual" ? "LOJA VIRTUAL" : pagina === "minhas-obras" ? "MINHAS OBRAS" : "Comunidade Batista Baluarte";
   document.querySelectorAll("[data-pagina]").forEach(function(a){
     a.classList.toggle("ativo", a.getAttribute("data-pagina") === pagina);
   });
+  var botaoQuemSomos = document.getElementById("botao-quem-somos");
+  if (botaoQuemSomos) botaoQuemSomos.classList.toggle("ativo", ["inicio","pastores","fundadores"].indexOf(pagina) !== -1);
+  fecharQuemSomos();
   if (ancora) {
     var alvo = document.getElementById(ancora);
     if (alvo) { alvo.scrollIntoView({behavior:"smooth"}); return; }
@@ -1104,6 +1150,35 @@ function rota(){
   if (hash.indexOf("parabensjunio-") === 0) { ancora = hash; hash = "parabensjunio"; }
   mostrar(hash || "virada", ancora);
 }
+
+/* Menu QUEM SOMOS: abre e fecha no toque, no clique e no passar do mouse */
+function fecharQuemSomos(){
+  var grupo = document.getElementById("grupo-quem-somos");
+  var botao = document.getElementById("botao-quem-somos");
+  if (grupo) grupo.classList.remove("aberto");
+  if (botao) botao.setAttribute("aria-expanded", "false");
+}
+(function(){
+  var grupo = document.getElementById("grupo-quem-somos");
+  var botao = document.getElementById("botao-quem-somos");
+  if (!grupo || !botao) return;
+  botao.addEventListener("click", function(evento){
+    evento.stopPropagation();
+    var abrir = !grupo.classList.contains("aberto");
+    grupo.classList.toggle("aberto", abrir);
+    botao.setAttribute("aria-expanded", abrir ? "true" : "false");
+  });
+  grupo.querySelectorAll(".submenu a").forEach(function(a){
+    a.addEventListener("click", fecharQuemSomos);
+  });
+  document.addEventListener("click", function(evento){
+    if (!grupo.contains(evento.target)) fecharQuemSomos();
+  });
+  document.addEventListener("keydown", function(evento){
+    if (evento.key === "Escape") fecharQuemSomos();
+  });
+})();
+
 window.addEventListener("hashchange", rota);
 rota();
 
